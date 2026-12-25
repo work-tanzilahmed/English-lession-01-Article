@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lecture 01: Article — গল্পে গল্পে, ০ মুখস্থ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --soft: #f1efe9;
+      --border: #e5e2dc;
+      --border-strong: #d4d0c8;
+      --text: #1c1917;
+      --muted: #57534e;
+      --subtle: #78716c;
+      --accent: #1c1917;
+      --accent-text: #ffffff;
+      --ok: #2f6f4e;
+      --ok-bg: #eef5f1;
+      --ok-border: #c3dfd0;
+      --bad: #9a3e2a;
+      --bad-bg: #fbf3f0;
+      --bad-border: #ebd1c8;
+      --radius: 18px;
+    }
+
+    html.dark {
+      --bg: #111110;
+      --surface: #1a1a18;
+      --soft: #242320;
+      --border: #2e2d29;
+      --border-strong: #403e38;
+      --text: #f3f2ef;
+      --muted: #b7b4ac;
+      --subtle: #8c8880;
+      --accent: #f3f2ef;
+      --accent-text: #111110;
+      --ok: #7cc49f;
+      --ok-bg: rgba(47, 111, 78, 0.22);
+      --ok-border: rgba(124, 196, 159, 0.35);
+      --bad: #e39b86;
+      --bad-bg: rgba(154, 62, 42, 0.2);
+      --bad-border: rgba(227, 155, 134, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hind Siliguri", "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans Bengali", sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Progress Header */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 243, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .top {
+      background: rgba(17, 17, 16, 0.94);
+    }
+    .top-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 18px 10px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .top-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .top-sub {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .dot {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .dot.done { background: var(--ok); }
+    .dot.active { background: var(--text); }
+
+    /* Main Story Stage */
+    .stage {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 110px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide {
+      animation: fadeIn 0.22s ease;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow-pill {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      margin: 0 0 12px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.75;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .feel-box {
+      background: var(--soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    /* Compare Pair */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 520px) {
+      .compare { grid-template-columns: 1fr 1fr; }
+    }
+    .c-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .c-box.bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+    .c-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .c-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .c-box.bad .c-tag { color: var(--bad); }
+    .c-box.ok .c-tag { color: var(--ok); }
+    .c-word {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .c-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .say-btn {
+      align-self: flex-start;
+      margin-top: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Interactive Sound Cards (Step 2) */
+    .word-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 520px) {
+      .word-chips { grid-template-columns: repeat(3, 1fr); }
+    }
+    .w-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .w-chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .sound-reveal {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sound-big {
+      font-family: "Inter", sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--ok);
+      margin: 0 0 6px;
+    }
+    .sound-hear {
+      font-size: 15.5px;
+      margin: 0 0 4px;
+    }
+
+    /* Story Scene (Step 3) */
+    .scene {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      margin-bottom: 10px;
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+    .scene-eng {
+      font-family: "Inter", sans-serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      display: block;
+      margin-top: 4px;
+    }
+    .scene-eng em {
+      font-style: normal;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .scene-eng em.new {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Absurdity Test (Step 4) */
+    .laugh-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    .laugh-row:last-child { border-bottom: none; }
+    .laugh-bad {
+      color: var(--bad);
+      text-decoration: line-through;
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 14px;
+    }
+    .laugh-good {
+      color: var(--ok);
+      font-weight: 700;
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 14.5px;
+      white-space: nowrap;
+    }
+
+    /* Inline Quick Check */
+    .q-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-top: 16px;
+    }
+    .q-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--subtle);
+      margin-bottom: 6px;
+    }
+    .q-text {
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+    .q-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .q-opt {
+      height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--soft);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-opt.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .q-opt.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+    .q-fb {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft);
+    }
+    .q-fb.ok { background: var(--ok-bg); color: var(--text); border: 1px solid var(--ok-border); }
+    .q-fb.bad { background: var(--bad-bg); color: var(--text); border: 1px solid var(--bad-border); }
+
+    /* Final Passage */
+    .p-text {
+      font-family: "Inter", sans-serif;
+      font-size: 15.5px;
+      line-height: 2.2;
+      margin: 0;
+    }
+    .p-sel {
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--soft);
+      color: var(--text);
+    }
+    .p-sel.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .p-sel.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(247, 246, 243, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+    }
+    html.dark .bottom-nav {
+      background: rgba(17, 17, 16, 0.96);
+    }
+    .bottom-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    .nav-btn {
+      height: 46px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 18px;
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .nav-btn.next {
+      flex: 1;
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="top">
+    <div class="top-inner">
+      <div class="top-row">
+        <div>
+          <p class="top-title">Lecture 01 · Article</p>
+          <span class="top-sub" id="step-counter">ধাপ 1 / 7 · গল্পে গল্পে, ০ মুখস্থ</span>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn">Dark</button>
+      </div>
+      <div class="step-dots" id="step-dots"></div>
+    </div>
+  </header>
+
+  <!-- Slide Content -->
+  <main class="stage">
+    <div class="slide" id="slide-root"></div>
+  </main>
+
+  <!-- Bottom Prev/Next Navigation -->
+  <footer class="bottom-nav">
+    <div class="bottom-inner">
+      <button type="button" class="nav-btn" id="prev-btn">← আগে</button>
+      <button type="button" class="nav-btn next" id="next-btn">পরের ধাপ →</button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // AUDIO HELPER (uses browser speech synthesis)
+    // =========================================================================
+    function say(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // INTERACTIVE DATA
+    // =========================================================================
+    const SOUND_WORDS = [
+      { word: "honest", ans: "an honest", hear: "অ-নেস্ট", reason: "শুরুতে h উচ্চারিতই হয় না! কানে আসে ‘অ’ সাউন্ড, তাই মুখে আরামের জন্য <strong>an</strong>।" },
+      { word: "university", ans: "a university", hear: "ইউ-নিভার্সিটি", reason: "দেখতে u হলেও মুখে বললে শোনা যায় <strong>‘ইউ’</strong> (y সাউন্ড)। ‘an ইউ-নিভার্সিটি’ বলতে জড়তা লাগে, তাই <strong>a</strong>।" },
+      { word: "hour", ans: "an hour", hear: "আ-ওয়ার", reason: "এখানেও h চুপ! শুরু হয় ‘আ’ সাউন্ড দিয়ে, তাই <strong>an hour</strong>।" },
+      { word: "one-taka note", ans: "a one-taka note", hear: "ওয়া-ন টাকা", reason: "দেখতে o হলেও বলার সময় শোনা যায় <strong>‘ওয়া’</strong> (w সাউন্ড) — তাই চোখ বন্ধ করে <strong>a</strong>।" },
+      { word: "M.A.", ans: "an M.A.", hear: "এ-ম এ", reason: "ইংরেজি অক্ষর M বলতে শুরুতেই আসে <strong>‘এ’</strong> সাউন্ড — তাই <strong>an M.A.</strong>।" },
+      { word: "European", ans: "a European", hear: "ইউ-রোপিয়ান", reason: "দেখতে E হলেও শুরুতে শোনা যায় <strong>‘ইউ’</strong> সাউন্ড — তাই <strong>a European</strong>।" }
+    ];
+
+    const FINAL_QUIZ = [
+      { s: "Wait for me for ___ hour.", ans: "an", why: "মুখে বলো: ‘আ-ওয়ার’ (স্বরধ্বনি) → তাই an।" },
+      { s: "She studies at ___ university.", ans: "a", why: "মুখে বলো: ‘ইউ-নিভার্সিটি’ (‘ইউ’ সাউন্ড) → তাই a।" },
+      { s: "He gave me ___ one-taka note.", ans: "a", why: "মুখে বলো: ‘ওয়া-ন’ (‘ওয়া’ সাউন্ড) → তাই a।" },
+      { s: "I saw a cat. ___ cat was sleeping.", ans: "the", why: "১ম লাইনেই বিড়ালটাকে চিনে ফেলেছি → এখন নির্দিষ্ট, তাই the।" },
+      { s: "___ sun gives us light.", ans: "the", why: "পৃথিবীতে সূর্য একটাই — সবাই চেনে কোন সূর্য → তাই the।" },
+      { s: "___ honesty is very important.", ans: "×", why: "‘একটা সততা’ বলা হাস্যকর, আর নির্দিষ্টও না → তাই ×।" },
+      { s: "He is truly ___ honest.", ans: "×", why: "শুধু গুণ (honest), কোনো মানুষ/জিনিস (man) নেই → তাই ×।" },
+      { s: "___ honest man is loved by all.", ans: "an", why: "এবার ‘man’ আছে! আর honest বলতে ‘অ’ সাউন্ড আসে → তাই an।" }
+    ];
+
+    const PASSAGE = [
+      "Yesterday I met ", { b: 0, ans: "an", why: "old → ‘ও-ল্ড’ (স্বরধ্বনি)" },
+      " old man. ", { b: 1, ans: "the", why: "আগের লাইনের সেই লোক — এখন আমরা চিনি" },
+      " man was carrying ", { b: 2, ans: "a", why: "১টি নতুন ব্যাগ" },
+      " bag. He told me that ", { b: 3, ans: "×", why: "‘একটা সততা’ হয় না, সাধারণ কথা" },
+      " honesty is always rewarded. He studied at ", { b: 4, ans: "a", why: "‘ইউ’-নিভার্সিটি সাউন্ড" },
+      " university long ago and loved playing ", { b: 5, ans: "×", why: "‘একটা ক্রিকেট’ বলা যায় না (খেলার নাম)" },
+      " cricket. I admired ", { b: 6, ans: "the", why: "‘of that man’ — নির্দিষ্ট লোকের সততা" },
+      " honesty of that man and felt ", { b: 7, ans: "the", why: "সবাই চেনে (পৃথিবীতে একটাই সূর্য)" },
+      " sun felt warmer that day."
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let state = {
+      step: 0, // 0..6 (7 steps)
+      dark: false,
+      visited: [0],
+      selectedSoundIdx: 0,
+      inlineChecks: {}, // { key: picked }
+      passageAns: {},
+      passageChecked: false
+    };
+
+    try {
+      if (localStorage.getItem("lec1_v2_dark") === "1") state.dark = true;
+    } catch (e) {}
+
+    // =========================================================================
+    // HELPERS FOR INLINE MINI-CHECK
+    // =========================================================================
+    function renderMiniCheck(key, sentence, ans, opts, explain) {
+      const picked = state.inlineChecks[key];
+      const answered = picked !== undefined;
+      const shown = sentence.replace("___", answered ? `<strong style="color: var(--ok); text-decoration: underline;">${ans}</strong>` : "____");
+      return `
+        <div class="q-box">
+          <div class="q-title">নিজেই এখন টেস্ট করো (০ মুখস্থ)</div>
+          <p class="q-text">${shown}</p>
+          <div class="q-opts">
+            ${opts.map(o => {
+              let cls = "q-opt";
+              if (answered) {
+                if (o === ans) cls += " correct";
+                else if (o === picked) cls += " wrong";
+              }
+              return `<button type="button" class="${cls}" data-check="${key}|${o}|${ans}" ${answered ? "disabled" : ""}>${o}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="q-fb ${picked === ans ? "ok" : "bad"}">
+              <strong>${picked === ans ? "✓ ঠিক ধরেছ!" : `সঠিক উত্তর: ${ans}`}</strong> — ${explain}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7 STORY-DRIVEN SLIDES (ZERO JARGON!)
+    // =========================================================================
+    function renderSlide() {
+      const s = state.step;
+      const root = document.getElementById("slide-root");
+
+      // STEP 1: The real reason a vs an exists (mouth comfort!)
+      if (s === 0) {
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ১</span> শুরু করি একদম শূন্য থেকে</div>
+          <h1>‘a’ আর ‘an’ কোনো নিয়ম নয় — এটা শুধু মুখের আরামের জন্য!</h1>
+          <p class="lead">ইংরেজিতে <strong>a</strong> এবং <strong>an</strong> দুটোর অর্থই এক: <strong>“একটি”</strong>। তাহলে দুটো বানান কেন? নিজের মুখে একবার জোরে বলো:</p>
+
+          <div class="compare">
+            <div class="c-box bad">
+              <span class="c-tag">✗ বলতে আটকে যায়</span>
+              <span class="c-word">a apple</span>
+              <span class="c-note">“আ... অ্যাপল” — দুইটা খোলা সাউন্ড পাশাপাশি, গলা আটকে যায়!</span>
+              <button type="button" class="say-btn" data-say="a apple">🔊 শুনে দেখো</button>
+            </div>
+            <div class="c-box ok">
+              <span class="c-tag">✓ বলতে একদম স্মুথ</span>
+              <span class="c-word">an apple</span>
+              <span class="c-note">মাঝখানে শুধু একটা <strong>n</strong> বসিয়ে দাও → “অ্যান অ্যাপল”। পানির মতো সহজ!</span>
+              <button type="button" class="say-btn" data-say="an apple">🔊 শুনে দেখো</button>
+            </div>
+          </div>
+
+          <div class="feel-box">
+            <strong>ব্যাস! এটাই পুরো সূত্র:</strong><br />
+            পরের শব্দটি মুখে বলার সময় শুরুতে যদি <strong>অ / আ / ই / এ / ও</strong> সাউন্ড শোনো → মাঝখানে <strong>n</strong> লাগবে (<strong>an</strong>)।<br />
+            আর বাকি সবসময় → শুধু <strong>a</strong>।
+          </div>
+
+          ${renderMiniCheck("s1", "I ate ___ orange this morning.", "an", ["a", "an"], "‘orange’ বলতে শুরুতে ‘অ’ সাউন্ড আসে, তাই স্মুথ হওয়ার জন্য an।")}
+        `;
+        return;
+      }
+
+      // STEP 2: Ears beat eyes (Interactive Sound Explorer)
+      if (s === 1) {
+        const w = SOUND_WORDS[state.selectedSoundIdx];
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ২</span> সবচেয়ে বড় ম্যাজিক</div>
+          <h1>চোখ দিয়ে অক্ষর দেখো না — কান দিয়ে সাউন্ড শোনো!</h1>
+          <p class="lead">পরীক্ষায় সবাই ভুল করে কারণ তারা খাতায় লেখা অক্ষর দেখে। নিচের প্রতিটা শব্দে ট্যাপ করে দেখো, মুখে বললে আসলে কী শোনা যায়:</p>
+
+          <div class="word-chips">
+            ${SOUND_WORDS.map((item, i) => `
+              <button type="button" class="w-chip ${i === state.selectedSoundIdx ? "active" : ""}" data-sound="${i}">
+                ${item.word}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="sound-reveal">
+            <div class="sound-big">${w.ans}</div>
+            <p class="sound-hear">মুখে বললে শোনা যায়: <strong>“${w.hear}”</strong></p>
+            <p style="margin: 0 0 10px; font-size: 14.5px; color: var(--muted);">${w.reason}</p>
+            <button type="button" class="say-btn" data-say="${w.ans}">🔊 উচ্চারণ শোনো</button>
+          </div>
+
+          ${renderMiniCheck("s2", "He is ___ M.A. from Dhaka.", "an", ["a", "an"], "M বলতে শুরুতেই ‘এ’ সাউন্ড আসে (‘এম’), তাই an।")}
+        `;
+        return;
+      }
+
+      // STEP 3: a vs the (Movie scene metaphor!)
+      if (s === 2) {
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ৩</span> ‘a’ নাকি ‘the’?</div>
+          <h1>নিজেকে শুধু ১টা প্রশ্ন করো: “ও কি ছবিটা দেখতে পাচ্ছে?”</h1>
+          <p class="lead">কল্পনা করো তুমি তোমার বন্ধুকে একটা গল্প বলছ:</p>
+
+          <div class="scene">
+            <strong>দৃশ্য ১:</strong> তুমি প্রথমবার একটা কুকুরের কথা বললে। বন্ধু জানে না কোন কুকুর — তাই:
+            <span class="scene-eng">I saw <em class="new">a</em> dog on the street.</span>
+          </div>
+
+          <div class="scene">
+            <strong>দৃশ্য ২:</strong> পরের লাইনে আবার ওই কুকুরটার কথাই বলছ। এবার বন্ধু চেনে কোন কুকুরটা — তাই:
+            <span class="scene-eng"><em >The</em> dog was very friendly.</span>
+          </div>
+
+          <div class="feel-box">
+            <strong>এই একই অনুভূতিতেই সব ‘the’ লুকিয়ে আছে:</strong><br />
+            • সূর্য? পৃথিবীতে একটাই, সবাই চেনে → <strong>the sun</strong><br />
+            • চাঁদ / আকাশ / পৃথিবী? সবাই চেনে → <strong>the moon, the sky</strong><br />
+            • এই গ্লাসের পানি? আঙুল দিয়ে দেখানো যাচ্ছে → <strong>the water of this glass</strong><br />
+            • সবচেয়ে ভালো? একজনই সেরা → <strong>the best</strong>
+          </div>
+
+          ${renderMiniCheck("s3", "I bought a pen. ___ pen is blue.", "the", ["a", "the"], "আগের লাইনেই কলমটার কথা বলেছ — এখন সবাই চেনে, তাই the।")}
+        `;
+        return;
+      }
+
+      // STEP 4: Zero article (The Laugh Test!)
+      if (s === 3) {
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ৪</span> কখন কিছুই বসবে না (×)</div>
+          <h1>মনে মনে “একটা” বসিয়ে দেখো — হাস্যকর লাগলেই ×!</h1>
+          <p class="lead">কোনো লিস্ট মুখস্থ করতে হবে না। বাংলায় একবার বলো তো — এগুলোর আগে কি “একটা” মানায়?</p>
+
+          <div class="card" style="padding: 6px 16px;">
+            <div class="laugh-row">
+              <div><div class="laugh-bad">একটা সততা? (a honesty)</div></div>
+              <div class="laugh-good">× honesty</div>
+            </div>
+            <div class="laugh-row">
+              <div><div class="laugh-bad">একটা ইংরেজি ভাষা? (an English)</div></div>
+              <div class="laugh-good">× English</div>
+            </div>
+            <div class="laugh-row">
+              <div><div class="laugh-bad">একটা ক্রিকেট? (a cricket)</div></div>
+              <div class="laugh-good">× cricket</div>
+            </div>
+            <div class="laugh-row">
+              <div><div class="laugh-bad">একটা সকালের নাস্তা? (a breakfast)</div></div>
+              <div class="laugh-good">× breakfast</div>
+            </div>
+            <div class="laugh-row">
+              <div><div class="laugh-bad">একটা বাংলাদেশ? (a Bangladesh)</div></div>
+              <div class="laugh-good">× Bangladesh</div>
+            </div>
+            <div class="laugh-row">
+              <div><div class="laugh-bad">একটা পানি? (a water)</div></div>
+              <div class="laugh-good">× water</div>
+            </div>
+          </div>
+
+          <div class="feel-box">
+            <strong>ছোট্ট টুইস্ট:</strong> যখন এগুলোকে নির্দিষ্ট করে বলবে, তখন আবার <strong>the</strong> চলে আসবে!<br />
+            সাধারণভাবে: <strong>× honesty</strong> (সততা)<br />
+            নির্দিষ্ট করে: <strong>the honesty of Rahim</strong> (রহিমের সততা — এবার চেনা যাচ্ছে কার সততা!)
+          </div>
+
+          ${renderMiniCheck("s4", "___ honesty of my father inspires me.", "the", ["×", "the"], "এখানে সাধারণ সততা নয় — ‘আমার বাবার সততা’ (নির্দিষ্ট), তাই the।")}
+        `;
+        return;
+      }
+
+      // STEP 5: Alone good vs good boy
+      if (s === 4) {
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ৫</span> ১টা ছোট্ট ম্যাজিক ট্রিক</div>
+          <h1>“সে সৎ” নাকি “সে একজন সৎ মানুষ”?</h1>
+          <p class="lead">একই শব্দ <strong>honest</strong> — একবার কিছুই বসে না, আরেকবার <strong>an</strong> বসে। পার্থক্যটা খালি চোখে দেখো:</p>
+
+          <div class="compare">
+            <div class="c-box ok">
+              <span class="c-tag">কেউ নেই সাথে → ×</span>
+              <span class="c-word">He is × honest.</span>
+              <span class="c-note">“সে সৎ।” (কোনো মানুষ/জিনিসের নাম নেই, তাই “একজন” লাগবে না)</span>
+            </div>
+            <div class="c-box ok">
+              <span class="c-tag">মানুষ/নাম আছে → an</span>
+              <span class="c-word">He is an honest man.</span>
+              <span class="c-note">“সে একজন সৎ মানুষ।” (man আছে, আর honest-এর সাউন্ড ‘অ’ → an)</span>
+            </div>
+          </div>
+
+          <div class="feel-box">
+            <strong>আরও একটা সুন্দর ব্যবহার:</strong><br />
+            যখন <strong>poor / rich</strong> এর আগে <strong>the</strong> দাও, তখন পুরো দলটাকে বোঝায়!<br />
+            <strong>the poor</strong> = গরিবরা সবাই · <strong>the rich</strong> = ধনীরা সবাই।
+          </div>
+
+          ${renderMiniCheck("s5", "We should help ___ poor.", "the", ["a", "the"], "এখানে একজন গরিব নয়, সব গরিব মানুষদের বোঝানো হচ্ছে → the poor।")}
+        `;
+        return;
+      }
+
+      // STEP 6: Quick 5-Second Final Recap (Zero memorization)
+      if (s === 5) {
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ৬</span> মাত্র ৩ লাইনে পুরো Article!</div>
+          <h1>পরীক্ষার হলে শুধু এই ৩টা ছবি মনে রাখবে:</h1>
+          <p class="lead">এতক্ষণ যা পড়লে, তার পুরো সারমর্ম এখানে — কোনো ব্যাকরণের ভারী নাম ছাড়াই:</p>
+
+          <div class="card">
+            <p><strong>১. পাঠক কি চেনে কোনটার কথা বলছি?</strong><br />হ্যাঁ → <strong>the</strong> (২য় বার উল্লেখ, সূর্য/চাঁদ, <em>of...</em> দিয়ে নির্দিষ্ট করা, কিংবা পুরো দল <em>the poor</em>)।</p>
+          </div>
+          <div class="card">
+            <p><strong>২. না চিনলে → মনে মনে “একটা” বসিয়ে দেখো।</strong><br />যদি না মানায় (সততা, ক্রিকেট, ইংরেজি, পানি, শুধু ভালো) → <strong>×</strong> (কিছুই না)।</p>
+          </div>
+          <div class="card">
+            <p><strong>৩. যদি “একটা” মানায় → মুখে বলো আর কান দিয়ে শোনো।</strong><br />শুরুতে অ/আ/ই/এ/ও সাউন্ড (<em>honest, hour, M.A.</em>) → <strong>an</strong>।<br />বাকি সব সাউন্ড (<em>university, one, boy</em>) → <strong>a</strong>।</p>
+          </div>
+
+          <div class="feel-box">
+            পরের ধাপে মাত্র ৮টা ছোট প্রশ্ন আর ১টা সহজ প্যাসেজ — দেখবে সব উত্তর নিজে থেকেই মাথায় চলে আসছে!
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 7: Final Quiz + Mini Passage
+      if (s === 6) {
+        const blanks = PASSAGE.filter(x => typeof x === "object");
+        let pScore = 0;
+        if (state.passageChecked) {
+          blanks.forEach(b => { if (state.passageAns[b.b] === b.ans) pScore++; });
+        }
+        const pHtml = PASSAGE.map(seg => {
+          if (typeof seg === "string") return seg;
+          const v = state.passageAns[seg.b] || "";
+          let cls = "p-sel";
+          if (state.passageChecked) cls += v === seg.ans ? " ok" : " bad";
+          return `
+            <select class="${cls}" data-psel="${seg.b}" ${state.passageChecked ? "disabled" : ""}>
+              <option value="" ${v === "" ? "selected" : ""}>(${seg.b + 1})</option>
+              <option value="a" ${v === "a" ? "selected" : ""}>a</option>
+              <option value="an" ${v === "an" ? "selected" : ""}>an</option>
+              <option value="the" ${v === "the" ? "selected" : ""}>the</option>
+              <option value="×" ${v === "×" ? "selected" : ""}>×</option>
+            </select>
+          `;
+        }).join("");
+
+        root.innerHTML = `
+          <div class="eyebrow"><span class="eyebrow-pill">ধাপ ৭</span> ফাইনাল চেক</div>
+          <h1>দেখো তো — ০ মুখস্থেই সব পারছ কি না!</h1>
+          <p class="lead">প্রতিটা লাইন মনে মনে উচ্চারণ করে উত্তর দাও:</p>
+
+          ${FINAL_QUIZ.map((q, i) => renderMiniCheck(`fq${i}`, `${i + 1}. ${q.s}`, q.ans, ["a", "an", "the", "×"], q.why)).join("")}
+
+          <div class="card" style="margin-top: 22px;">
+            <div class="eyebrow"><span class="eyebrow-pill">বোনাস</span> ছোট্ট প্যাসেজ টেস্ট</div>
+            <p class="p-text">${pHtml}</p>
+            <div style="margin-top: 16px;">
+              ${!state.passageChecked
+                ? `<button type="button" class="nav-btn next" style="width: 100%;" id="check-p">প্যাসেজ যাচাই করো</button>`
+                : `<button type="button" class="nav-btn next" style="width: 100%;" id="reset-p">স্কোর: ${pScore}/${blanks.length} · আবার চেষ্টা করো</button>`
+              }
+            </div>
+            ${state.passageChecked ? `
+              <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;">
+                ${blanks.map(b => {
+                  const ok = state.passageAns[b.b] === b.ans;
+                  return `<div style="padding: 8px 10px; border-radius: 9px; background: ${ok ? "var(--ok-bg)" : "var(--bad-bg)"}; border: 1px solid ${ok ? "var(--ok-border)" : "var(--bad-border)"};">
+                    <strong>(${b.b + 1}) ${b.ans}</strong> ${ok ? "✓" : `(তুমি দিয়েছ: ${state.passageAns[b.b] || "—"})`} — ${b.why}
+                  </div>`;
+                }).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // RENDER CHROME
+    // =========================================================================
+    function renderAll() {
+      document.documentElement.classList.toggle("dark", state.dark);
+      document.getElementById("theme-btn").textContent = state.dark ? "Light" : "Dark";
+      document.getElementById("step-counter").textContent = `ধাপ ${state.step + 1} / 7 · গল্পে গল্পে, ০ মুখস্থ`;
+
+      const dots = document.getElementById("step-dots");
+      dots.innerHTML = Array.from({ length: 7 }, (_, i) => {
+        const cls = i === state.step ? "dot active" : state.visited.includes(i) ? "dot done" : "dot";
+        return `<button type="button" class="${cls}" data-step="${i}" aria-label="Step ${i + 1}"></button>`;
+      }).join("");
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      prevBtn.disabled = state.step === 0;
+      nextBtn.textContent = state.step === 6 ? "শুরু থেকে দেখো ↺" : "পরের ধাপ →";
+
+      renderSlide();
+    }
+
+    function goTo(stepIdx) {
+      state.step = stepIdx;
+      if (!state.visited.includes(stepIdx)) state.visited.push(stepIdx);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // EVENTS
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "theme-btn") {
+        state.dark = !state.dark;
+        try { localStorage.setItem("lec1_v2_dark", state.dark ? "1" : "0"); } catch (err) {}
+        renderAll();
+        return;
+      }
+      if (e.target.id === "prev-btn" && state.step > 0) {
+        goTo(state.step - 1);
+        return;
+      }
+      if (e.target.id === "next-btn") {
+        goTo(state.step < 6 ? state.step + 1 : 0);
+        return;
+      }
+      const dot = e.target.closest("[data-step]");
+      if (dot) {
+        goTo(Number(dot.dataset.step));
+        return;
+      }
+      const snd = e.target.closest("[data-sound]");
+      if (snd) {
+        state.selectedSoundIdx = Number(snd.dataset.sound);
+        renderSlide();
+        return;
+      }
+      const sayBtn = e.target.closest("[data-say]");
+      if (sayBtn) {
+        say(sayBtn.dataset.say);
+        return;
+      }
+      const chk = e.target.closest("[data-check]");
+      if (chk) {
+        const [key, picked] = chk.dataset.check.split("|");
+        if (state.inlineChecks[key] === undefined) {
+          state.inlineChecks[key] = picked;
+          renderSlide();
+        }
+        return;
+      }
+      if (e.target.id === "check-p") {
+        state.passageChecked = true;
+        renderSlide();
+        return;
+      }
+      if (e.target.id === "reset-p") {
+        state.passageAns = {};
+        state.passageChecked = false;
+        renderSlide();
+        return;
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.matches("[data-psel]")) {
+        state.passageAns[Number(e.target.dataset.psel)] = e.target.value;
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
